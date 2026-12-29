@@ -64,6 +64,41 @@ Un workflow GitHub Actions (`.github/workflows/android-ci.yml`) exécute automat
 
 ---
 
+## Releases & mise à jour OTA (signature unique)
+
+Le workflow `.github/workflows/release-apk.yml` compile un APK release **signé avec toujours la même clé** et le publie automatiquement dans **GitHub Releases** (`OctaviaData-v1.0.apk`, `OctaviaData-v1.1.apk`, etc.) pour permettre les mises à jour par-dessus l'ancienne version sans perdre vos trajets ni vos pleins Room.
+
+### 1. Générer la clé unique (une seule fois, sur votre PC)
+> L'alias **doit être `upload`** (conforme à `app/build.gradle.kts`). Sauvegardez ce fichier en lieu sûr et **ne le commitez jamais dans Git**.
+
+```bash
+keytool -genkeypair -v \
+  -keystore my-upload-key.jks \
+  -alias upload \
+  -keyalg RSA \
+  -keysize 2048 \
+  -validity 10000
+```
+
+Encoder la clé en Base64 :
+- **Linux / macOS** : `base64 -w 0 my-upload-key.jks` (macOS : `base64 -i my-upload-key.jks | tr -d '\n'`)
+- **Windows (PowerShell)** : `[Convert]::ToBase64String([IO.File]::ReadAllBytes("my-upload-key.jks"))`
+
+### 2. Ajouter les 3 secrets dans GitHub
+Dans **Settings → Secrets and variables → Actions → New repository secret** :
+- `KEYSTORE_BASE64` : contenu Base64 de `my-upload-key.jks`
+- `STORE_PASSWORD` : mot de passe du keystore
+- `KEY_PASSWORD` : mot de passe de la clé (souvent identique à `STORE_PASSWORD`)
+
+### 3. Publier une nouvelle version (`v1.0`, `v1.1`, `v1.2`, …)
+```bash
+git tag v1.0
+git push origin v1.0
+```
+Le workflow calcule automatiquement `versionName` (`1.0`, `1.1`, `1.2`…) et un `versionCode` strictement croissant (`MAJOR*10000 + MINOR*100 + PATCH`), vérifie les tests unitaires, signe l'APK avec votre clé unique, génère `SHA256SUMS.txt` et crée la **GitHub Release**.
+
+---
+
 ## Checklist de test dans la Škoda Octavia 2020 (Android Auto)
 
 1. Installer l'APK sur le téléphone et autoriser les sources inconnues dans les paramètres développeur d'Android Auto si testé hors Play Store.
