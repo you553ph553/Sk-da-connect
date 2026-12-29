@@ -1,0 +1,6 @@
+{
+  "name": "OctaviaData",
+  "description": "Tableau de bord et télémétrie en lecture seule pour Skoda Octavia 2020 (Android Auto, simulation, trajets et suivi carburant en MAD).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

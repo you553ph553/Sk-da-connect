@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.OctaviaData" parent="android:Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@color/skoda_obsidian</item>
+    </style>
+
+    <style name="Theme.OctaviaData.Car" parent="android:Theme.DeviceDefault">
+        <item name="carColorPrimary">@color/skoda_electric_green</item>
+        <item name="carColorPrimaryDark">@color/skoda_emerald</item>
+        <item name="carColorSecondary">@color/skoda_classic_green</item>
+        <item name="carColorSecondaryDark">@color/skoda_emerald_dark</item>
+    </style>
+</resources>

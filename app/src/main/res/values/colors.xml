@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="skoda_emerald">#0E3A2F</color>
+    <color name="skoda_emerald_dark">#07241C</color>
+    <color name="skoda_electric_green">#78FAAE</color>
+    <color name="skoda_classic_green">#4BA82E</color>
+    <color name="skoda_obsidian">#0B1210</color>
+    <color name="skoda_surface">#111B18</color>
+</resources>
